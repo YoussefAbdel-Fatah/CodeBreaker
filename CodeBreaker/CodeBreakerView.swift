@@ -8,14 +8,23 @@
 import SwiftUI
 
 struct CodeBreakerView: View {
-    let game = CodeBreaker()
+    // State makes game be stored in the heap, and in the stack we have a reference to it, like a object of a class.
+    @State var game = CodeBreaker()
     
     var body: some View {
         VStack {
             view(for: game.masterCode)
-            view(for: game.guess)
-            ForEach(game.attempts.indices, id: \.self) { index in
-                view(for: game.attempts[index])
+            ScrollView{
+                view(for: game.guess)
+                ForEach(game.attempts.indices.reversed(), id: \.self) { index in
+                    view(for: game.attempts[index])
+                }
+            }
+            
+            Button("Guess") {
+                withAnimation {
+                    game.attemptGuess()
+                }
             }
         }
         .padding()
@@ -27,6 +36,11 @@ struct CodeBreakerView: View {
                 RoundedRectangle(cornerRadius: 10)
                     .aspectRatio(1, contentMode: .fit)
                     .foregroundStyle(Color(code.pegs[index]))
+                    .onTapGesture(perform: {
+                        if code.kind == .guess {
+                            game.changeGuessPeg(at: index)
+                        }
+                    })
             }
             MatchMarkers(matches: [.exact, .exact, .inexact, .nomatch])
         }
