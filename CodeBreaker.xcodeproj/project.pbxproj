@@ -8,12 +8,14 @@
 
 /* Begin PBXBuildFile section */
 		8F45A6DD301C2FDA0031CE2D /* CodeBreakerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F45A6DC301C2FDA0031CE2D /* CodeBreakerApp.swift */; };
-		8F45A6DF301C2FDA0031CE2D /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F45A6DE301C2FDA0031CE2D /* ContentView.swift */; };
+		8F45A6DF301C2FDA0031CE2D /* CodeBreakerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F45A6DE301C2FDA0031CE2D /* CodeBreakerView.swift */; };
 		8F45A6E1301C2FDC0031CE2D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 8F45A6E0301C2FDC0031CE2D /* Assets.xcassets */; };
 		8F45A6E4301C2FDC0031CE2D /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 8F45A6E3301C2FDC0031CE2D /* Preview Assets.xcassets */; };
 		8F45A6EE301C2FDC0031CE2D /* CodeBreakerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F45A6ED301C2FDC0031CE2D /* CodeBreakerTests.swift */; };
 		8F45A6F8301C2FDC0031CE2D /* CodeBreakerUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F45A6F7301C2FDC0031CE2D /* CodeBreakerUITests.swift */; };
 		8F45A6FA301C2FDC0031CE2D /* CodeBreakerUITestsLaunchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F45A6F9301C2FDC0031CE2D /* CodeBreakerUITestsLaunchTests.swift */; };
+		8F45A707301C30660031CE2D /* MatchMarkers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F45A706301C30660031CE2D /* MatchMarkers.swift */; };
+		8F45A709301C34190031CE2D /* CodeBreaker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F45A708301C34190031CE2D /* CodeBreaker.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -36,7 +38,7 @@
 /* Begin PBXFileReference section */
 		8F45A6D9301C2FDA0031CE2D /* CodeBreaker.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = CodeBreaker.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		8F45A6DC301C2FDA0031CE2D /* CodeBreakerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CodeBreakerApp.swift; sourceTree = "<group>"; };
-		8F45A6DE301C2FDA0031CE2D /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		8F45A6DE301C2FDA0031CE2D /* CodeBreakerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CodeBreakerView.swift; sourceTree = "<group>"; };
 		8F45A6E0301C2FDC0031CE2D /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		8F45A6E3301C2FDC0031CE2D /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
 		8F45A6E9301C2FDC0031CE2D /* CodeBreakerTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = CodeBreakerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -44,6 +46,8 @@
 		8F45A6F3301C2FDC0031CE2D /* CodeBreakerUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = CodeBreakerUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		8F45A6F7301C2FDC0031CE2D /* CodeBreakerUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CodeBreakerUITests.swift; sourceTree = "<group>"; };
 		8F45A6F9301C2FDC0031CE2D /* CodeBreakerUITestsLaunchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CodeBreakerUITestsLaunchTests.swift; sourceTree = "<group>"; };
+		8F45A706301C30660031CE2D /* MatchMarkers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MatchMarkers.swift; sourceTree = "<group>"; };
+		8F45A708301C34190031CE2D /* CodeBreaker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CodeBreaker.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -95,9 +99,11 @@
 			isa = PBXGroup;
 			children = (
 				8F45A6DC301C2FDA0031CE2D /* CodeBreakerApp.swift */,
-				8F45A6DE301C2FDA0031CE2D /* ContentView.swift */,
+				8F45A6DE301C2FDA0031CE2D /* CodeBreakerView.swift */,
 				8F45A6E0301C2FDC0031CE2D /* Assets.xcassets */,
 				8F45A6E2301C2FDC0031CE2D /* Preview Content */,
+				8F45A706301C30660031CE2D /* MatchMarkers.swift */,
+				8F45A708301C34190031CE2D /* CodeBreaker.swift */,
 			);
 			path = CodeBreaker;
 			sourceTree = "<group>";
@@ -257,8 +263,10 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				8F45A6DF301C2FDA0031CE2D /* ContentView.swift in Sources */,
+				8F45A707301C30660031CE2D /* MatchMarkers.swift in Sources */,
+				8F45A6DF301C2FDA0031CE2D /* CodeBreakerView.swift in Sources */,
 				8F45A6DD301C2FDA0031CE2D /* CodeBreakerApp.swift in Sources */,
+				8F45A709301C34190031CE2D /* CodeBreaker.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
