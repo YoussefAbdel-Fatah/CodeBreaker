@@ -36,6 +36,7 @@ struct CodeBreakerView: View {
         // I want this font to be 80, but I will take as small as 0.1 of that
         .font(.system(size: 80))
         .minimumScaleFactor(0.1)
+        .lineLimit(1)
     }
     
     func view(for code: Code) -> some View {
@@ -64,6 +65,17 @@ struct CodeBreakerView: View {
                         guessButton
                     }
                 }
+//            if code.kind == .master {
+//                Rectangle()
+//                    .aspectRatio(1, contentMode: .fit)
+//                    .foregroundColor(.clear)
+//            } else if code.kind == .guess {
+//                guessButton
+//                    .aspectRatio(1, contentMode: .fit)
+//                    
+//            } else {
+//                MatchMarkers(matches: code.matches)
+//            }
         }
     }
 }
