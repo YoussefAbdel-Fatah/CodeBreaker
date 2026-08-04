@@ -8,9 +8,13 @@
 import SwiftUI
 
 struct CodeBreakerView: View {
-    // State makes game be stored in the heap, and in the stack we have a reference to it, like a object of a class.
-    @State var game = CodeBreaker(pegChoices: [.brown, .yellow, .orange, .black])
     
+    // MARK: Data Owned by ME
+    // State makes game be stored in the heap, and in the stack we have a reference to it, like a object of a class.
+    @State private var game = CodeBreaker(pegChoices: [.brown, .yellow, .orange, .black, .green])
+    @State private var selection = 0
+    
+    // MARK: - Body
     var body: some View {
         VStack {
             view(for: game.masterCode)
@@ -19,13 +23,26 @@ struct CodeBreakerView: View {
                 ForEach(game.attempts.indices.reversed(), id: \.self) { index in
                     view(for: game.attempts[index])
                 }
+                
             }
-            
+            colorsKeybaord
             
         }
         .padding()
     }
     
+    var colorsKeybaord: some View {
+        HStack {
+            ForEach(game.pegChoices, id: \.self) { peg in
+                Button {
+                    game.setGuessPeg(peg, at: selection)
+                    selection = (selection + 1) % game.masterCode.pegs.count
+                } label: {
+                    PegView(peg: peg)
+                }
+            }
+        }
+    }
     
     var guessButton: some View {
         Button("Guess") {
@@ -34,28 +51,28 @@ struct CodeBreakerView: View {
             }
         }
         // I want this font to be 80, but I will take as small as 0.1 of that
-        .font(.system(size: 80))
-        .minimumScaleFactor(0.1)
+        .font(.system(size: GuessButton.maximumFontSize))
+        .minimumScaleFactor(GuessButton.scaleFactor)
         .lineLimit(1)
     }
     
     func view(for code: Code) -> some View {
         HStack {
             ForEach(code.pegs.indices, id: \.self) { index in
-                RoundedRectangle(cornerRadius: 10)
-                    .overlay {
-                        if code.pegs[index] == Code.missing {
-                            RoundedRectangle(cornerRadius: 10)
-                                .strokeBorder(Color.gray)
+                PegView(peg: code.pegs[index])
+                    .padding(Selection.border)
+                    .background {
+                        if selection == index && code.kind == .guess {
+                            RoundedRectangle(cornerRadius: Selection.border)
+                                .foregroundStyle(Selection.color)
                         }
                     }
-                // contentShape: added so that when the view is .clear the multitouch works
-                    .contentShape(Rectangle())
-                    .aspectRatio(1, contentMode: .fit)
-                    .foregroundStyle(Color(code.pegs[index]))
                     .onTapGesture(perform: {
-                        if code.kind == .guess {
-                            game.changeGuessPeg(at: index)
+                        
+                        withAnimation {
+                            if code.kind == .guess {
+                                selection = index
+                            }
                         }
                     })
             }
@@ -65,18 +82,26 @@ struct CodeBreakerView: View {
                         guessButton
                     }
                 }
-//            if code.kind == .master {
-//                Rectangle()
-//                    .aspectRatio(1, contentMode: .fit)
-//                    .foregroundColor(.clear)
-//            } else if code.kind == .guess {
-//                guessButton
-//                    .aspectRatio(1, contentMode: .fit)
-//                    
-//            } else {
-//                MatchMarkers(matches: code.matches)
-//            }
         }
+    }
+    
+    struct GuessButton {
+        static let minimumFontSize: CGFloat = 8
+        static let maximumFontSize: CGFloat = 80
+        static let scaleFactor = minimumFontSize / maximumFontSize
+    }
+    
+    struct Selection {
+        static let border: CGFloat = 5
+        static let cornerRadius: CGFloat = 10
+        static let color: Color = Color.gray(0.85)
+        static let shape = RoundedRectangle(cornerRadius: cornerRadius)
+    }
+}
+
+extension Color {
+    static func gray(_ brightness: CGFloat) -> Color {
+        return Color(hue: 148/360, saturation: 0, brightness: brightness)
     }
 }
 
