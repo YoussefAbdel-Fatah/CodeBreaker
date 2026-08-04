@@ -15,10 +15,18 @@ struct Code {
     static let missingPeg: Peg = .clear
     
     enum Kind: Equatable {
-        case master
+        case master(isHidden: Bool)
         case guess
         case attempt([Match])
         case unknown
+    }
+    
+    var isHidden: Bool {
+        switch kind {
+        case .master(let isHidden):
+            return isHidden
+        default: return false
+        }
     }
     
     mutating func randomize(from pegChoices: [Peg]) {
@@ -31,10 +39,10 @@ struct Code {
         pegs = Array(repeating: Code.missingPeg, count: 4)
     }
     
-    var matches: [Match] {
+    var matches: [Match]? {
         switch kind {
         case .attempt(let matches): return matches
-        default: return []
+        default: return nil
         }
     }
     

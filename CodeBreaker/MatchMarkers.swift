@@ -12,6 +12,7 @@ struct MatchMarkers: View {
     let matches: [Match]
     
     //MARK: - Body
+    
     var body: some View {
         HStack {
             VStack {

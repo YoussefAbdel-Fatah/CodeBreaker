@@ -16,6 +16,7 @@
 		8F45A6FA301C2FDC0031CE2D /* CodeBreakerUITestsLaunchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F45A6F9301C2FDC0031CE2D /* CodeBreakerUITestsLaunchTests.swift */; };
 		8F45A707301C30660031CE2D /* MatchMarkers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F45A706301C30660031CE2D /* MatchMarkers.swift */; };
 		8F45A709301C34190031CE2D /* CodeBreaker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F45A708301C34190031CE2D /* CodeBreaker.swift */; };
+		8F6BD0F630225812002EDF90 /* ColorsKeyboard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F6BD0F530225812002EDF90 /* ColorsKeyboard.swift */; };
 		8FE020DE302228B70031478D /* Code.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8FE020DD302228B70031478D /* Code.swift */; };
 		8FE020E03022296B0031478D /* PegView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8FE020DF3022296B0031478D /* PegView.swift */; };
 		8FE020E230222B8D0031478D /* CodeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8FE020E130222B8D0031478D /* CodeView.swift */; };
@@ -51,6 +52,7 @@
 		8F45A6F9301C2FDC0031CE2D /* CodeBreakerUITestsLaunchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CodeBreakerUITestsLaunchTests.swift; sourceTree = "<group>"; };
 		8F45A706301C30660031CE2D /* MatchMarkers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MatchMarkers.swift; sourceTree = "<group>"; };
 		8F45A708301C34190031CE2D /* CodeBreaker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CodeBreaker.swift; sourceTree = "<group>"; };
+		8F6BD0F530225812002EDF90 /* ColorsKeyboard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ColorsKeyboard.swift; sourceTree = "<group>"; };
 		8FE020DD302228B70031478D /* Code.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Code.swift; sourceTree = "<group>"; };
 		8FE020DF3022296B0031478D /* PegView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PegView.swift; sourceTree = "<group>"; };
 		8FE020E130222B8D0031478D /* CodeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CodeView.swift; sourceTree = "<group>"; };
@@ -113,6 +115,7 @@
 				8F45A708301C34190031CE2D /* CodeBreaker.swift */,
 				8FE020DF3022296B0031478D /* PegView.swift */,
 				8FE020E130222B8D0031478D /* CodeView.swift */,
+				8F6BD0F530225812002EDF90 /* ColorsKeyboard.swift */,
 			);
 			path = CodeBreaker;
 			sourceTree = "<group>";
@@ -274,6 +277,7 @@
 			files = (
 				8F45A707301C30660031CE2D /* MatchMarkers.swift in Sources */,
 				8F45A6DF301C2FDA0031CE2D /* CodeBreakerView.swift in Sources */,
+				8F6BD0F630225812002EDF90 /* ColorsKeyboard.swift in Sources */,
 				8F45A6DD301C2FDA0031CE2D /* CodeBreakerApp.swift in Sources */,
 				8F45A709301C34190031CE2D /* CodeBreaker.swift in Sources */,
 				8FE020DE302228B70031478D /* Code.swift in Sources */,

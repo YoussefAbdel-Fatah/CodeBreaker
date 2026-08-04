@@ -1,40 +1,53 @@
-////
-////  CodeView.swift
-////  CodeBreaker
-////
-////  Created by youssef abdelfatah on 04/08/2026.
-////
 //
-//import SwiftUI
+//  CodeView.swift
+//  CodeBreaker
 //
-//struct CodeView: View {
-//    //MARK: Data In
-////    let pegs: [Peg]
-////    let matches: [Match]
-////    let onPress: () -> Void
-////    
-////    //MARK: - Body
-////    var body: some View {
-////        HStack {
-////            ForEach(pegs.indices, id: \.self) { index in
-////                PegView(peg: pegs[index])
-////                    .onTapGesture(perform: {
-////                        if code.kind == .guess {
-////                            game.changeGuessPeg(at: index)
-////                            onPress
-////                        }
-////                    })
-////            }
-////            MatchMarkers(matches: matches)
-////                .overlay {
-////                    if code.kind == .guess {
-////                        guessButton
-////                    }
-////                }
-////        }
-////    }
-//}
+//  Created by youssef abdelfatah on 04/08/2026.
 //
+
+import SwiftUI
+
+struct CodeView: View {
+    // MARK: Data In
+    let code: Code
+    
+    // MARK: Data Shared with Me
+    @Binding var selection: Int
+    
+    // MARK: - Body
+    
+    var body: some View {
+        ForEach(code.pegs.indices, id: \.self) { index in
+            PegView(peg: code.pegs[index])
+                .padding(Selection.border)
+                .background {
+                    if selection == index && code.kind == .guess {
+                        Selection.shape
+                            .foregroundStyle(Selection.color)
+                    }
+                }
+                .overlay {
+                    Selection.shape.foregroundStyle(code.isHidden ? Color.gray : .clear)
+                }
+                .onTapGesture(perform: {
+                    
+                    withAnimation {
+                        if code.kind == .guess {
+                            selection = index
+                        }
+                    }
+                })
+        }
+    }
+    
+    struct Selection {
+        static let border: CGFloat = 5
+        static let cornerRadius: CGFloat = 10
+        static let color: Color = Color.gray(0.85)
+        static let shape = RoundedRectangle(cornerRadius: cornerRadius)
+    }
+}
+
 //#Preview {
 //    CodeView()
 //}
