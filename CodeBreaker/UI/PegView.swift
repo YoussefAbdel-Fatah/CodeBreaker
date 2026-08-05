@@ -17,12 +17,6 @@ struct PegView: View {
     
     var body: some View {
         pegShape
-            .overlay {
-                if peg == Code.missingPeg {
-                    pegShape
-                        .strokeBorder(Color.gray)
-                }
-            }
         // contentShape: added so that when the view is .clear the multitouch works
             .contentShape(pegShape)
             .aspectRatio(1, contentMode: .fit)

@@ -7,7 +7,7 @@
 
 import SwiftUI
 
-struct ColorsKeyboard: View {
+struct ColorsKeyboardView: View {
     
     // MARK: Data In
     let pegs: [Peg]

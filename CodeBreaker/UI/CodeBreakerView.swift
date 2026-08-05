@@ -28,7 +28,7 @@ struct CodeBreakerView: View {
                 }
                 
             }
-            ColorsKeyboard(pegs: game.pegChoices) { peg in
+            ColorsKeyboardView(pegs: game.pegChoices) { peg in
                 game.setGuessPeg(peg, at: selection)
                 selection = (selection + 1) % game.masterCode.pegs.count
             }
