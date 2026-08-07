@@ -12,46 +12,73 @@ struct CodeBreakerView: View {
     // State makes game be stored in the heap, and in the stack we have a reference to it, like a object of a class.
     // MARK: Data Owned by Me
     @State private var game = CodeBreaker(pegChoices: [.brown, .yellow, .orange, .black, .green])
+    
     @State private var selection = 0
+    @State private var restarting = false
+    @State private var hideMostRecentMarkers = false
     
     // MARK: - Body
     
     var body: some View {
         VStack {
+            Button("Restart", systemImage: "arrow.circlepath", action: restart)
             CodeView(code: game.masterCode)
             ScrollView{
-                if !game.isOver {
+                if !game.isOver || restarting {
                     CodeView(code: game.guess, selection: $selection) {
-                        guessButton
+                        Button("Guess", action: guess)
+                            .flexibleSystemFont()
                     }
+                    .animation(nil, value: game.attempts.count)
+                    .opacity(restarting ? 0 : 1)
                 }
                 ForEach(game.attempts.indices.reversed(), id: \.self) { index in
                     CodeView(code: game.attempts[index]) {
-                        MatchMarkers(matches: game.attempts[index].matches ?? [])
+                        let showMarkers = !hideMostRecentMarkers || index != game.attempts.count - 1
+                        if showMarkers, let matches = game.attempts[index].matches {
+                            MatchMarkers(matches: matches)
+                        }
                     }
+                    .transition(.attempt(game.isOver))
                 }
                 
             }
-            ColorsKeyboardView(pegs: game.pegChoices) { peg in
-                game.setGuessPeg(peg, at: selection)
-                selection = (selection + 1) % game.masterCode.pegs.count
+            if !game.isOver {
+                ColorsKeyboardView(pegs: game.pegChoices, onChoose: pegChooser)
+                    .transition(.pegChooser)
             }
             
         }
         .padding()
     }
     
-    var guessButton: some View {
-        Button("Guess") {
-            withAnimation {
-                game.attemptGuess()
+    func pegChooser(peg: Peg) {
+        game.setGuessPeg(peg, at: selection)
+        selection = (selection + 1) % game.masterCode.pegs.count
+    }
+    
+    func restart() {
+        withAnimation(.restart) {
+            restarting = true
+        } completion: {
+            withAnimation(.restart) {
+                game.restart()
                 selection = 0
+                restarting = false
             }
         }
-        // I want this font to be 80, but I will take as small as 0.1 of that
-        .font(.system(size: GuessButton.maximumFontSize))
-        .minimumScaleFactor(GuessButton.scaleFactor)
-        .lineLimit(1)
+    }
+    
+    func guess() {
+        withAnimation(.guess) {
+            game.attemptGuess()
+            selection = 0
+            hideMostRecentMarkers = true
+        } completion: {
+            withAnimation(.guess) {
+                hideMostRecentMarkers = false
+            }
+        }
     }
     
     struct GuessButton {
@@ -62,11 +89,6 @@ struct CodeBreakerView: View {
     
 }
 
-extension Color {
-    static func gray(_ brightness: CGFloat) -> Color {
-        return Color(hue: 148/360, saturation: 0, brightness: brightness)
-    }
-}
 
 enum Match {
     case nomatch
